@@ -1,14 +1,17 @@
+from .gen import *
+
 true = True
 false = False
 
 
 def main() -> None:
-    board = [
-        [[1, 0], [1, 0], [0, 0], [0, 0]],
-        [[9, 0], [2, 0], [1, 0], [1, 0]],
-        [[1, 0], [2, 0], [9, 0], [1, 0]],
-        [[0, 0], [1, 0], [1, 0], [1, 0]],
-    ]
+    #board = [
+    #    [[1, 0], [1, 0], [0, 0], [0, 0]],
+    #    [[9, 0], [2, 0], [1, 0], [1, 0]],
+    #    [[1, 0], [2, 0], [9, 0], [1, 0]],
+    #    [[0, 0], [1, 0], [1, 0], [1, 0]],
+    #]
+    board = generate(4,4,2)
     show(board)
     while True: 
         board = reveal_field(board, int(input("X: ")), int(input("Y: ")), input("Action: ") == "flag")
@@ -24,9 +27,6 @@ def show(board):
             else:
                 print("[]",end="")
         print()
-
-def generate(): #should have
-    return
 
 def control():
     return
