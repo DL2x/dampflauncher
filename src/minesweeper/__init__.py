@@ -1,4 +1,5 @@
-from .gen import *
+from minesweeper.gen import *
+import sys
 
 true = True
 false = False
@@ -31,6 +32,10 @@ def show(board):
 def control():
     return
 
+def end():
+    print("da war eine Mine, du hast verloren")
+    sys.exit(1)
+
 def reveal_field(board,x,y,action):
     if x < 0: return board
     if y < 0: return board
@@ -45,6 +50,8 @@ def reveal_field(board,x,y,action):
         return board
 
     if board[x][y][1] == 2: return board
+    if board[x][y][0] == 9: end()
+
     
     #print(x,y)
     
