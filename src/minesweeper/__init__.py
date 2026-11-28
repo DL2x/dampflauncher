@@ -12,9 +12,9 @@ def main() -> None:
     cur_x = 0
     cur_y = 0
 
-    size_x = 4
-    size_y = 4
-    mines = 2
+    size_x = 20
+    size_y = 20
+    mines = 20
     board = generate(size_x,size_y,mines)
 
     global spaces_left
@@ -38,6 +38,7 @@ def main() -> None:
         if a == "q":
             board = reveal_field(board, cur_x, cur_y, true)
         print("\033[H\033[2J\033[3J", end="", flush=True)
+        print("mines: "+ str(mines))
         print(show(board,[cur_x,cur_y]), end="")
 
 def show(board, pos):
@@ -63,11 +64,11 @@ def control():
     return
 
 def lost():
-    print("da war eine Mine, du hast verloren")
+    print("\nda war eine Mine, du hast verloren")
     sys.exit(1)
 
 def won():
-    print("du hast gewonnen!")
+    print("\ndu hast gewonnen!")
     sys.exit(1)
 
 def reveal_field(board,x,y,action):
