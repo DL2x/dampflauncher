@@ -42,9 +42,12 @@ def main() -> None:
         print(show(board,[cur_x,cur_y]), end="")
 
 def show(board, pos):
-    frame = ""
+    frame = "┌"
+    for i in range(0, len(board[0])):
+        frame += "──"
+    frame += "┐"
     for i in range(0, len(board)):
-        frame += "\n\r"
+        frame += "\n\r│"
         for j in range(0,len(board[i])):
             if pos[0] == j and pos[1] == i:
                 frame += "\033[43m"
@@ -52,12 +55,20 @@ def show(board, pos):
                 frame += "\033[0m"
             
             if board[j][i][1] == 1:
-                frame += " "+str(board[j][i][0])
+                if board[j][i][0] == 0:
+                    frame += "  "
+                else:
+                    frame += " "+str(board[j][i][0])
             elif board[j][i][1] == 2:
                 frame += "\033[31m<|\033[0m"
             else:
                 frame += "[]"
-        frame += "\033[0m"
+        frame += "\033[0m│"
+
+    frame += "\n\r└"
+    for i in range(0, len(board[0])):
+        frame += "──"
+    frame += "┘"
     return frame
 
 def control():
