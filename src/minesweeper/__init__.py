@@ -1,5 +1,6 @@
 from minesweeper.gen import *
 import sys
+import readchar
 
 true = True
 false = False
@@ -14,35 +15,48 @@ def main() -> None:
     size_x = 4
     size_y = 4
     mines = 2
-
-    #board = [
-    #    [[1, 0], [1, 0], [0, 0], [0, 0]],
-    #    [[9, 0], [2, 0], [1, 0], [1, 0]],
-    #    [[1, 0], [2, 0], [9, 0], [1, 0]],
-    #    [[0, 0], [1, 0], [1, 0], [1, 0]]
-    #]
     board = generate(size_x,size_y,mines)
 
     global spaces_left
     spaces_left = len(board)*len(board[0]) - mines
 
-    print(show(board))
-    while True: 
-        board = reveal_field(board, int(input("X: ")), int(input("Y: ")), input("Action: ") == "flag")
-        print(show(board))
-        if spaces_left == 0: won()
+    
+    print(show(board,[cur_x,cur_y]))
 
-def show(board):
+    while True:
+        a = readchar.readkey()
+        if a == "w":
+            cur_y = max(0,cur_y-1)
+        if a == "s":
+            cur_y = min(size_y-1, cur_y+1)
+        if a == "a":
+            cur_x = max(0,cur_x-1)
+        if a == "d":
+            cur_x = min(size_x-1, cur_x+1)
+        if a == "e":
+            board = reveal_field(board, cur_x, cur_y, false)
+        if a == "q":
+            board = reveal_field(board, cur_x, cur_y, true)
+        print("\033[H\033[2J\033[3J", end="", flush=True)
+        print(show(board,[cur_x,cur_y]), end="")
+
+def show(board, pos):
     frame = ""
     for i in range(0, len(board)):
+        frame += "\n\r"
         for j in range(0,len(board[i])):
+            if pos[0] == j and pos[1] == i:
+                frame += "\033[43m"
+            else:
+                frame += "\033[0m"
+            
             if board[j][i][1] == 1:
                 frame += " "+str(board[j][i][0])
             elif board[j][i][1] == 2:
-                frame += "<|"
+                frame += "\033[31m<|\033[0m"
             else:
                 frame += "[]"
-        frame += "\n\r"
+        frame += "\033[0m"
     return frame
 
 def control():
@@ -86,6 +100,7 @@ def reveal_field(board,x,y,action):
         board = reveal_field(board,x-1,y-1,false)
     
     spaces_left -= 1
+    if spaces_left == 0: won()
     return board
 
 
